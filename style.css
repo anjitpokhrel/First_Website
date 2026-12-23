@@ -1,78 +1,198 @@
+
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #000;
 }
 
 .main {
     width: 100%;
-    background: linear-gradient(to top, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.5) 50%), url(pic1.jpg);
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.3),
+            rgba(0, 0, 0, 0.3)
+        ),
+        url("pic1.jpg");
+
     background-position: center;
     background-size: cover;
-    height: 109vh;
+    background-repeat: no-repeat;
 }
 
-.navbar {
-    width: 1200px;
-    height: 75px;
-    margin: auto;
-}
-.logo {
-    color: #ff7200;
-    font-size: 35px;
-    font-family: Arial;
-    padding-left: 20px;
-    float: left;
-    padding-top: 10px;
-}
 
-.menu {
-    width: 400px;
-    float: left;
-    height: 70px;
-}
 nav {
-    position: fixed;
-    top: 30px;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 75px;
+
+    display: block;
+    background: transparent;
+    z-index: 1000;
+}
+
+/* Logo */
+.logo {
+    position: absolute;
+    left: 45px;
+    top: 12px;
+
+    color: #ff7200;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Navigation Menu */
+nav ul {
+    position: absolute;
+    top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    width: 480px;
-    padding: 5px;
-    background: #202a3e;
-    border: 1px solid #536078;
-    border-radius: 30px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-}
 
-nav ul {
+    width: 390px;
+    height: 48px;
+
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+
     list-style: none;
+    padding: 5px 10px;
+
+    background: rgba(25, 35, 53, 0.75);
+    border: 1px solid rgba(100, 180, 220, 0.4);
+    border-radius: 30px;
 }
 
+/* Navigation Links */
 nav ul li a {
     display: block;
-    padding: 12px 16px;
-    color: #fff;
+    padding: 10px 12px;
+
+    color: #ddd;
     text-decoration: none;
-    font-family: Arial, sans-serif;
     font-size: 12px;
     font-weight: 500;
+
     border-radius: 25px;
-    transition: all 0.35s ease;
+    transition: 0.3s ease;
 }
 
-nav ul li a.active {
-    background: linear-gradient(135deg, #00d9ff, #00aaff);
-    color: #fff;
-    box-shadow: 0 0 10px rgba(0, 217, 255, 0.7),
-                0 0 20px rgba(0, 217, 255, 0.4);
-}
-
+nav ul li a.active,
 nav ul li a:hover {
+    color: #071d2b;
     background: linear-gradient(135deg, #00d9ff, #00aaff);
-    color: #fff;
-    box-shadow: 0 0 10px rgba(0, 217, 255, 0.7),
-                0 0 20px rgba(0, 217, 255, 0.4);
-    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 10px rgba(0, 217, 255, 0.7),
+        0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+/* Search Bar */
+.search {
+    position: absolute;
+    top: 15px;
+    right: 45px;
+
+    width: 220px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 15px;
+
+    background: rgba(30, 42, 62, 0.85);
+    border: 2px solid rgba(56, 189, 248, 0.4);
+    border-radius: 30px;
+}
+
+.search input {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: white;
+    font-size: 13px;
+}
+
+.search input::placeholder {
+    color: #8793a5;
+}
+
+.search-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+
+    border: 3px solid #38bdf8;
+    border-radius: 50%;
+    position: relative;
+}
+
+.search-icon::after {
+    content: "";
+    position: absolute;
+
+    width: 7px;
+    height: 3px;
+
+    background: #38bdf8;
+    right: -6px;
+    bottom: -3px;
+
+    transform: rotate(48deg);
+    border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .logo {
+        left: 15px;
+    }
+
+    .search {
+        right: 15px;
+        width: 180px;
+    }
+
+    nav ul {
+        width: 360px;
+    }
+}
+
+@media (max-width: 700px) {
+    nav {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .logo,
+    nav ul,
+    .search {
+        position: static;
+        transform: none;
+    }
+
+    nav ul {
+        width: 100%;
+        max-width: 390px;
+    }
 }
