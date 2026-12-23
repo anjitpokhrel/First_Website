@@ -1,42 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>webpage design</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PraRozo | Web Design &amp; Development Course</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <div class="main">
-    <div class="navbar">
-    <div class="icon">
-   <h2 class="logo">AnJit</h2>
-   <div class="menu">
-    <nav>
-    <ul>
-        <li><a href="#">HOME</a></li>
-        <li><a href="#">ABOUT</a></li>
-        <li><a href="#">CONTACT</a></li>
-        <li><a href="#">DESIGN</a></li>
-        <li><a href="#">SERVICES</a></li>
-       </ul>
-       </nav>
-       </div>
 
-<div class="search">
-    <input
-        class="search-input"
-        type="search"
-        placeholder="Type here to search"
-    >
-    <a href="#">
-        <button class="btn">Search</button>
-    </a>
-</div>
+  <header class="header">
+    <a href="#" class="logo"><u>AnJit</u><span></span></a>
 
-   </div>
-    </div>
-    </div>
-   </div>
+    <nav class="navbar">
+      <a href="#" class="active">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Design</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <form class="search" onsubmit="return false">
+      <input type="search" placeholder="Type here to search" aria-label="Search">
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h1>Web Design &amp;<br><span>Development</span><br>Course</h1>
+      <p>My name is Anjit Pokhrel.</p>
+      <a href="#" class="btn join">JOIN US</a>
+    </section>
+
+    <form class="login" onsubmit="return false">
+      <h2>Login Here</h2>
+      <input type="email" placeholder="Enter Email Here" aria-label="Email" required>
+      <input type="password" placeholder="Enter Password Here" aria-label="Password" required>
+      <button type="submit" class="btn">Login</button>
+      <p>Don't have an account<br><a href="#">Sign up</a> here</p>
+      <small>Log in with</small>
+      <div class="social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Google">G</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const links = document.querySelectorAll('.navbar a');
+    links.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
